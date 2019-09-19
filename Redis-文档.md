@@ -19,3 +19,9 @@
 
 
 # 客户端访问
+## 登陆
++ redis-cli -h host -p port -a password
++ ./redis-cli -h 127.0.0.1 -p 7379
+## 退出
++ exit
+## 常用操作

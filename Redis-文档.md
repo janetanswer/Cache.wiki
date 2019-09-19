@@ -1,11 +1,11 @@
-# 参考文档
+# 0. 参考文档
 [中文官网](http://www.redis.net.cn/)  
 [官网](https://redis.io/topics/introduction)  
 [The Little Redis Book](http://openmymind.net/2012/1/23/The-Little-Redis-Book/)  
 
 
-# 基础概念
-## Redis介绍  
+# 1. 基础概念
+## 1.1. Redis介绍  
 + Redis(Remote Dictionary Server)  
 + 对比RDBMS:建立在关系模型基础上，强调数据的一致性和各种约束条件。Redis这种内存数据库：数据模型灵活，查询效率高，成本低。  
 + Redis是一个查询效率非常高的内存数据库，可以提供10万次/s的查询服务。快的原因：
@@ -15,8 +15,8 @@
   + 单进程单线程模型，避免线程之间的一些资源竞争。单线程也有缺点：阻塞。如果执行一个命令过长，会造成其他命令的阻塞。
   + 采用了多路I/O复用技术，多个socket网络连接复用同一个线程，可以在同一个线程中处理多个I/O请求，尽量减少忘了I/O的消耗，提升使用效率
 
-## Redis的数据类型及操作指令
-### 1. key：字符串 value：字符串
+## 1.2. Redis的数据类型及操作指令
+### 1.2.1. key：字符串 value：字符串
 这种是最简单常用的数据结构，value是一个String类型的字符串。  
 
 Example:存放一个人的证件和姓名对应关系。key存放证件，value存放姓名。  
@@ -25,7 +25,7 @@ Example:存放一个人的证件和姓名对应关系。key存放证件，value�
 + 取数据：get key  
 ```get 12345654321```
 
-### 2. key：字符串 value：hash表
+### 1.2.2. key：字符串 value：hash表
 value是一个hash表，时间复杂度为O(N)，N值是单个hash表上的field个数，所以不适合在一个key下存放太多的field。  
 
 Example：存放一个人的信息，key为证件号、value为姓名、年龄、性别
@@ -44,7 +44,7 @@ hset 12345654321 sex m
 + 取某个key的一组 field 字段值：hmget key field[field...]  
 ```hmget 12345654321 name age sex``` 
 
-### 3. key：字符串 value：list
+### 1.2.3. key：字符串 value：list
 value可能是一个双向链表结构，在一些条件下(列表中单个数据小于64字节，列表中数据少于512)是压缩列表(ziplist)。  
 可以允许向列表两端添加元素，时间复杂度都是O(1)，也可以获取列表中某一段的数据。  
 
@@ -66,7 +66,7 @@ LRANGE CA101 0 4
 5)zhangxinyi
 ```
 
-### 4. key：字符串 value：set
+### 1.2.4. key：字符串 value：set
 value是字符串类型的无序集合，元素不能重复。  
 
 Example：存放一个航班的PNR号
@@ -85,7 +85,7 @@ Example：存放一个航班的PNR号
 结果1表示存在，0表示不存在。  
 
 
-### 5. key：字符串 value：有序集合(SortedSet、简称ZSET)  
+### 1.2.5. key：字符串 value：有序集合(SortedSet、简称ZSET)  
 ZSET底层结构是Hash表，它是在Set的基础上增加了一个分数属性，这个属性在添加修改元素的时候可以被指定。每次指定后，ZSET 都会按照分数来进行自动排序，也就是说我们在给集合 key 添加 member 的时候，可以指定 score。   
 
 Example：存放一个航班上的PNR号及该PNR的价值分数。   
@@ -108,9 +108,12 @@ Example：存放一个航班上的PNR号及该PNR的价值分数。
 取三个分数最大的元素  
 
 
-### 6. key：字符串 value：位图(Bitmaps)
+### 1.2.6. key：字符串 value：位图(Bitmaps)
 
-### 7. key：字符串 value：数据流(Streams)
+### 1.2.7. key：字符串 value：数据流(Streams)
+
+## 1.3. Redis持久化
+
 
 # 服务配置及启动
 ## 单机

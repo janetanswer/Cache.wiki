@@ -56,6 +56,9 @@ hset 12345654321 sex m
 + 服务启动： ./redis-server /opt/app/redis-3.0.3/conf/redis.conf &
 + 哨兵启动： ./redis-sentinel /opt/app/redis-3.0.3/conf/sentinel.conf &
 
+### 查看服务状态
+
+
 ## Master-Slave
 
 

@@ -16,8 +16,8 @@
   + 采用了多路I/O复用技术，多个socket网络连接复用同一个线程，可以在同一个线程中处理多个I/O请求，尽量减少忘了I/O的消耗，提升使用效率
 
 ## Redis的数据类型及操作指令
-### key：字符串 value：字符串
-这种是最简单常用的数据结构。  
+### 1. key：字符串 value：字符串
+这种是最简单常用的数据结构，value是一个String类型的字符串。  
 
 Example:存放一个人的证件和姓名对应关系。key存放证件，value存放姓名。  
 + 放数据：set key value   
@@ -25,7 +25,7 @@ Example:存放一个人的证件和姓名对应关系。key存放证件，value�
 + 取数据：get key  
 ```get 12345654321```
 
-### key：字符串 value：hash表
+### 2. key：字符串 value：hash表
 value是一个hash表，时间复杂度为O(N)，N值是单个hash表上的field个数，所以不适合在一个key下存放太多的field。  
 
 Example：存放一个人的信息，key为证件号、value为姓名、年龄、性别
@@ -44,7 +44,26 @@ hset 12345654321 sex m
 + 取某个key的一组 field 字段值：hmget key field[field...]  
 ```hmget 12345654321 name age sex``` 
 
+### 3. key：字符串 value：list
+value是一个双向链表结构，可以允许向列表两端添加元素，时间复杂度都是O(1)，也可以获取列表中某一段的数据。  
 
+Example：存放一个航班上的多个旅客姓名
+
++ 向列表左侧增加元素：LPUSH key value [...]  
+```LPUSH CA101 zhanghaowei yangbici fengzhiyuan```
+
++ 向列表右侧增加元素：RPUSH key value [...]  
+```RPUSH CA101 zhangxinyi chenyimo```
+
++ 从列表中获取元素：LRANGE key start stop  
+```
+LRANGE CA101 0 4  
+1)fengzhiyuan  
+2)yangbici  
+3)zhanghaowei  
+4)chenyimo  
+5)zhangxinyi
+```
 
 
 # 服务配置及启动

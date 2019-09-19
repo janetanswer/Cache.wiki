@@ -65,6 +65,20 @@ LRANGE CA101 0 4
 5)zhangxinyi
 ```
 
+### 4. key：字符串 value：set
+value是字符串类型的无序集合，元素不能重复。  
+
+Example：存放一个航班的PNR号
+
++ 在Set中添加元素：SADD key member [...]   
+```SADD CA101 Q23SDW D8S2LD LS989S```
+
++ 删除Set中某个元素：SREM key member [...]   
+```SREM CA101 Q23SDW```
+
++ 获取集合中所有元素：SMEMBERS key  
+```SMEMBERS CA101```
+
 
 # 服务配置及启动
 ## 单机

@@ -76,9 +76,40 @@ Example：存放一个航班的PNR号
 + 删除Set中某个元素：SREM key member [...]   
 ```SREM CA101 Q23SDW```
 
-+ 获取集合中所有元素：SMEMBERS key  
++ 获取Set中所有元素：SMEMBERS key  
 ```SMEMBERS CA101```
 
++ 判断Set中是否有某个元素：SISMEMBER key member。  
+```SMEMBERS CA101 D8S2LD ```  
+结果1表示存在，0表示不存在。  
+
+
+### 5. key：字符串 value：有序集合(SortedSet、简称ZSET)  
+ZSET底层结构是Hash表，它是在Set的基础上增加了一个分数属性，这个属性在添加修改元素的时候可以被指定。每次指定后，ZSET 都会按照分数来进行自动排序，也就是说我们在给集合 key 添加 member 的时候，可以指定 score。   
+
+Example：存放一个航班上的PNR号及该PNR的价值分数。   
+
++ 在ZSET中添加元素和分数：ZADD key score member [...]  
+```ZADD CA101 Q23SDW 10020 D8S2LD 6900 LS989S 15300```
+
++ 删除ZSET中的一个或者多个元素：ZREM key member [member ...]  
+```ZREM CA101 Q23SDW D8S2LD ```
+
++ 获取ZSET中某个元素的分数：ZSCORE key member  
+```ZSCORE CA101 Q23SDW```
+
++ 获取某个范围的元素列表。  
+  + 分数从小到大 ZRANGE key start stop [WITHSCORES]  
+```ZRANGE CA101 0 2 WITHSCORES```  
+获取三个分数最小的元素  
+  + 分数从大到小 ZREVRANGE key start stop [WITHSCORES]  
+```ZREVRANGE CA101 0 2 WITHSCORES```  
+取三个分数最大的元素  
+
+
+### 6. key：字符串 value：位图(Bitmaps)
+
+### 7. key：字符串 value：数据流(Streams)
 
 # 服务配置及启动
 ## 单机
